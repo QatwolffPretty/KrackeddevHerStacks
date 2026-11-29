@@ -417,3 +417,40 @@
     transition: none;
   }
 }
+
+/* ==========================================
+   HEROPS / BOOTSTRAP ICONS
+========================================== */
+
+.herops-career-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.herops-career-card-top .bi {
+  color: #ff4db8;
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.herops-career-card .lab-button {
+  gap: 9px;
+}
+
+.herops-career-card .bi {
+  transition: color .2s ease;
+}
+
+.herops-career-card.is-selected
+.herops-career-card-top .bi {
+  color: #ff91d2;
+}
+
+@media (max-width: 640px) {
+  .herops-career-card-top .bi {
+    font-size: 23px;
+  }
+}
