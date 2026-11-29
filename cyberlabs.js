@@ -763,6 +763,21 @@ function renderCareerCards() {
       'lab-kicker'
     );
 
+    
+const icon = document.createElement('i');
+
+icon.className =
+  'bi ' +
+  (CAREER_ROLE_ICONS[role.id] || 'bi-shield');
+
+icon.setAttribute('aria-hidden', 'true');
+
+const cardHeader = document.createElement('div');
+cardHeader.className = 'herops-career-card-top';
+
+cardHeader.append(category, icon);
+
+
     const title = careerElement(
       'h3',
       role.title
