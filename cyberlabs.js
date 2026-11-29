@@ -1115,11 +1115,29 @@ function selectCareer(id, scroll = true) {
       details.append(link);
     }
 
-    const state = careerElement(
-      'span',
-      available ? 'AVAILABLE' : 'PLANNED',
-      'lab-module-status'
-    );
+    
+const progressState =
+  getCareerLearningStatus(entry);
+
+const state = careerElement(
+  'span',
+  progressState.label,
+  'lab-module-status'
+);
+
+const progressIcon =
+  document.createElement('i');
+
+progressIcon.className =
+  'bi ' + progressState.icon;
+
+progressIcon.setAttribute(
+  'aria-hidden',
+  'true'
+);
+
+state.prepend(progressIcon, ' ');
+
 
     row.append(number, details, state);
     careerModules.append(row);
