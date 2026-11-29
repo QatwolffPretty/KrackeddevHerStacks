@@ -1,4 +1,4 @@
-import { supabase } from './supabase-client.js';
+ import { supabase } from './supabase-client.js';
 
 const TRACKS = {
   herops: {
@@ -1142,7 +1142,7 @@ state.prepend(progressIcon, ' ');
     row.append(number, details, state);
     careerModules.append(row);
   });
-
+  renderCareerProgressSummary(role);
   careerRoadmap.hidden = false;
 
   careerSave.disabled =
