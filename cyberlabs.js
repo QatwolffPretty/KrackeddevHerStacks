@@ -703,6 +703,22 @@ function getCareer(id) {
 // RENDER SEARCHABLE CAREER CARDS
 // ==========================================
 
+const CAREER_ROLE_ICONS = {
+  'ethical-hacker': 'bi-terminal',
+  'soc-analyst': 'bi-shield-check',
+  'digital-forensics': 'bi-search',
+  'incident-responder': 'bi-exclamation-triangle',
+  'threat-hunter': 'bi-bullseye',
+  'threat-intelligence': 'bi-globe2',
+  'malware-analyst': 'bi-bug',
+  'appsec-engineer': 'bi-code-slash',
+  'cloud-security': 'bi-cloud',
+  'security-engineer': 'bi-shield-lock',
+  'devsecops': 'bi-git',
+  'grc-analyst': 'bi-clipboard-check'
+};
+
+
 function renderCareerCards() {
   const query = careerSearch.value
     .trim()
