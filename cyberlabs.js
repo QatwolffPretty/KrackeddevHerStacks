@@ -815,13 +815,15 @@ cardHeader.append(category, icon);
       selectCareer(role.id);
     });
 
-    card.append(
-      category,
-      title,
-      summary,
-      level,
-      button
-    );
+    
+card.append(
+  cardHeader,
+  title,
+  summary,
+  level,
+  button
+);
+
 
     careerRoles.append(card);
   }
