@@ -829,6 +829,215 @@ card.append(
   }
 }
 
+
+/* ==========================================
+   HCR-05 / VERIFIED HEROPS PROGRESS
+========================================== */
+
+const HEROPS_CAREER_MODULE_INDEX = {
+  basics: 1,
+  osint: 2,
+  social: 3,
+  network: 4,
+  linux: 5,
+  web: 6,
+  webThreats: 7,
+  blue: 8
+};
+
+let verifiedCareerLessons = null;
+let careerProgressFailed = false;
+
+function completedLessonsForModule(key) {
+  if (!(verifiedCareerLessons instanceof Set)) {
+    return null;
+  }
+
+  const index = HEROPS_CAREER_MODULE_INDEX[key];
+
+  if (!index) return null;
+
+  const moduleId =
+    String(index).padStart(2, '0');
+
+  let completed = 0;
+
+  for (let lesson = 1; lesson <= 3; lesson++) {
+    const lessonId =
+      `m${moduleId}-l0${lesson}`;
+
+    if (verifiedCareerLessons.has(lessonId)) {
+      completed++;
+    }
+  }
+
+  return completed;
+}
+
+function getCareerLearningStatus(entry) {
+  if (typeof entry !== 'string') {
+    return {
+      label: 'PLANNED',
+      icon: 'bi-clock'
+    };
+  }
+
+  if (entry === 'loginLab') {
+    return {
+      label: 'AVAILABLE / PRACTICE',
+      icon: 'bi-play-circle'
+    };
+  }
+
+  if (!Object.hasOwn(
+    HEROPS_CAREER_MODULE_INDEX,
+    entry
+  )) {
+    return {
+      label: 'AVAILABLE',
+      icon: 'bi-book'
+    };
+  }
+
+  if (!careerUser) {
+    return {
+      label: 'SIGN IN TO TRACK',
+      icon: 'bi-person'
+    };
+  }
+
+  const count = completedLessonsForModule(entry);
+
+  if (count === null) {
+    return {
+      label: careerProgressFailed
+        ? 'PROGRESS UNAVAILABLE'
+        : 'CHECKING PROGRESS',
+      icon: 'bi-hourglass'
+    };
+  }
+
+  if (count === 3) {
+    return {
+      label: 'COMPLETED 3/3',
+      icon: 'bi-check-circle-fill'
+    };
+  }
+
+  if (count > 0) {
+    return {
+      label: `IN PROGRESS ${count}/3`,
+      icon: 'bi-circle-half'
+    };
+  }
+
+  return {
+    label: 'NOT STARTED 0/3',
+    icon: 'bi-circle'
+  };
+}
+
+function renderCareerProgressSummary(role) {
+  const foundationKeys = role.modules.filter(
+    entry =>
+      typeof entry === 'string' &&
+      Object.hasOwn(
+        HEROPS_CAREER_MODULE_INDEX,
+        entry
+      )
+  );
+
+  const total = foundationKeys.length * 3;
+
+  const summary = document.createElement('div');
+  summary.className = 'herops-progress-summary';
+
+  if (!careerUser) {
+    summary.textContent =
+      'SIGN IN TO TRACK VERIFIED LESSON PROGRESS';
+
+  } else if (!(verifiedCareerLessons instanceof Set)) {
+    summary.textContent = careerProgressFailed
+      ? 'LESSON PROGRESS UNAVAILABLE'
+      : 'CHECKING VERIFIED LESSON PROGRESS...';
+
+  } else {
+    const completed = foundationKeys.reduce(
+      (sum, key) =>
+        sum + completedLessonsForModule(key),
+      0
+    );
+
+    const percent = total
+      ? Math.round((completed / total) * 100)
+      : 0;
+
+    const heading = careerElement(
+      'strong',
+      `${completed}/${total} LESSONS COMPLETE / ${percent}%`
+    );
+
+    const meter = document.createElement('progress');
+    meter.max = Math.max(1, total);
+    meter.value = completed;
+
+    meter.setAttribute(
+      'aria-label',
+      `${role.title} foundation lesson progress`
+    );
+
+    const note = careerElement(
+      'span',
+      'Verified HerOps Fundamentals only. ' +
+      'Planned modules and free lab preview ' +
+      'are excluded.',
+      'lab-muted'
+    );
+
+    summary.append(heading, meter, note);
+  }
+
+  careerModules.prepend(summary);
+}
+
+async function loadCareerLessonProgress() {
+  if (!careerUser) return;
+
+  try {
+    const { data, error } = await supabase
+      .from('herops_lesson_progress')
+      .select('lesson_id')
+      .eq('user_id', careerUser.id);
+
+    if (error) throw error;
+
+    verifiedCareerLessons = new Set(
+      (data || [])
+        .map(row => row.lesson_id)
+        .filter(id =>
+          typeof id === 'string' &&
+          /^m0[1-8]-l0[1-3]$/.test(id)
+        )
+    );
+
+    careerProgressFailed = false;
+
+  } catch (error) {
+    console.error(
+      'HerOps career progress:',
+      error
+    );
+
+    verifiedCareerLessons = null;
+    careerProgressFailed = true;
+  }
+
+  if (selectedCareerId) {
+    selectCareer(selectedCareerId, false);
+  }
+}
+
+
 // ==========================================
 // SELECT ROLE / BUILD PERSONALISED ROADMAP
 // ==========================================
