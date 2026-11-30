@@ -1542,6 +1542,273 @@ async function loadCareerLessonProgress() {
 // SELECT ROLE / BUILD PERSONALISED ROADMAP
 // ==========================================
 
+/* ==========================================
+   HCR-07B / ATTACK VECTOR EXPLORER
+========================================== */
+
+const HEROPS_VECTOR_ICONS = {
+  reconnaissance: 'bi-binoculars',
+  web_api: 'bi-code-slash',
+  network: 'bi-diagram-3',
+  wireless: 'bi-wifi',
+  identity: 'bi-key',
+  enterprise: 'bi-hdd-network',
+  endpoint: 'bi-pc-display',
+  malware: 'bi-bug',
+  social: 'bi-envelope-exclamation',
+  cloud: 'bi-cloud',
+  supply_chain: 'bi-git',
+  availability: 'bi-speedometer2',
+  integrity: 'bi-file-earmark-code',
+  exfiltration: 'bi-database',
+  iot_ot: 'bi-cpu',
+  mobile: 'bi-phone',
+  cryptography: 'bi-shield-lock',
+  zero_day: 'bi-shield-exclamation',
+  ai_security: 'bi-robot',
+  insider: 'bi-person-exclamation'
+};
+
+function vectorIcon(name) {
+  const icon = document.createElement('i');
+  icon.className = 'bi ' + name;
+  icon.setAttribute('aria-hidden', 'true');
+  return icon;
+}
+
+function renderAttackVectorExplorer(role) {
+  const previous = document.getElementById(
+    'herops-attack-explorer'
+  );
+
+  const sameRole =
+    previous?.dataset.roleId === role.id;
+
+  const wasOpen = sameRole && previous.open;
+
+  const oldQuery = sameRole
+    ? previous.querySelector('input')?.value || ''
+    : '';
+
+  const oldType = sameRole
+    ? previous.querySelector('select')?.value || 'all'
+    : 'all';
+
+  previous?.remove();
+
+  const topics = getAttackTopicsForCareer(role.id);
+  if (!topics.length) return;
+
+  const panel = document.createElement('details');
+  panel.id = 'herops-attack-explorer';
+  panel.className = 'herops-vector-explorer';
+  panel.dataset.roleId = role.id;
+
+  const summary = document.createElement('summary');
+  summary.className = 'herops-vector-summary';
+
+  const summaryTitle = careerElement(
+    'strong',
+    'ATTACK VECTOR LIBRARY'
+  );
+
+  const summaryCount = careerElement(
+    'span',
+    `${topics.length} TOPIC GROUPS`,
+    'herops-vector-total'
+  );
+
+  const chevron = vectorIcon('bi-chevron-down');
+  chevron.classList.add('herops-vector-chevron');
+
+  const heading = document.createElement('span');
+  heading.className = 'herops-vector-heading';
+
+  heading.append(
+    vectorIcon('bi-shield-exclamation'),
+    summaryTitle
+  );
+
+  summary.append(heading, summaryCount, chevron);
+
+  const content = document.createElement('div');
+  content.className = 'herops-vector-content';
+
+  const intro = careerElement(
+    'p',
+    'Security topics relevant to ' + role.title +
+    '. Search attack methods or filter by category. ' +
+    'These are curriculum references, not verified ' +
+    'lab completions.',
+    'herops-vector-intro'
+  );
+
+  const controls = document.createElement('div');
+  controls.className = 'herops-vector-controls';
+
+  const searchBox = document.createElement('div');
+  searchBox.className = 'herops-vector-control';
+
+  const searchLabel = careerElement(
+    'label',
+    'SEARCH ATTACK METHODS'
+  );
+  searchLabel.htmlFor = 'herops-vector-search';
+
+  const search = document.createElement('input');
+  search.id = 'herops-vector-search';
+  search.type = 'search';
+  search.placeholder = 'MITM, XSS, Zero-Day, Defacement...';
+  search.value = oldQuery;
+
+  searchBox.append(searchLabel, search);
+
+  const typeBox = document.createElement('div');
+  typeBox.className = 'herops-vector-control';
+
+  const typeLabel = careerElement(
+    'label',
+    'TOPIC CATEGORY'
+  );
+  typeLabel.htmlFor = 'herops-vector-type';
+
+  const typeSelect = document.createElement('select');
+  typeSelect.id = 'herops-vector-type';
+
+  const allOption = document.createElement('option');
+  allOption.value = 'all';
+  allOption.textContent = 'ALL CATEGORIES';
+  typeSelect.append(allOption);
+
+  const types = [...new Set(
+    topics.map(topic => topic.type)
+  )].sort();
+
+  for (const type of types) {
+    const option = document.createElement('option');
+    option.value = type;
+    option.textContent = type;
+    typeSelect.append(option);
+  }
+
+  typeSelect.value = types.includes(oldType)
+    ? oldType
+    : 'all';
+
+  typeBox.append(typeLabel, typeSelect);
+  controls.append(searchBox, typeBox);
+
+  const count = careerElement(
+    'p',
+    '',
+    'herops-vector-result-count'
+  );
+  count.setAttribute('role', 'status');
+
+  const grid = document.createElement('div');
+  grid.className = 'herops-vector-grid';
+
+  function updateResults() {
+    const query = search.value.trim().toLowerCase();
+    const type = typeSelect.value;
+
+    const filtered = topics.filter(topic => {
+      const matchesType =
+        type === 'all' || topic.type === type;
+
+      const searchable = [
+        topic.title,
+        topic.type,
+        topic.objective,
+        ...topic.topics
+      ].join(' ').toLowerCase();
+
+      return matchesType && searchable.includes(query);
+    });
+
+    count.textContent =
+      `SHOWING ${filtered.length} / ${topics.length} TOPIC GROUPS`;
+
+    grid.replaceChildren();
+
+    if (!filtered.length) {
+      grid.append(
+        careerElement(
+          'p',
+          'No matching topics. Try another keyword or category.',
+          'lab-muted'
+        )
+      );
+      return;
+    }
+
+    for (const topic of filtered) {
+      const card = document.createElement('article');
+      card.className = 'herops-vector-card';
+
+      const top = document.createElement('div');
+      top.className = 'herops-vector-card-top';
+
+      const category = careerElement(
+        'span',
+        topic.type,
+        'herops-vector-category'
+      );
+
+      top.append(
+        category,
+        vectorIcon(
+          HEROPS_VECTOR_ICONS[topic.id] || 'bi-shield'
+        )
+      );
+
+      const title = careerElement(
+        'h4',
+        topic.title
+      );
+
+      const objective = careerElement(
+        'p',
+        topic.objective
+      );
+
+      const tags = document.createElement('div');
+      tags.className = 'herops-vector-tags';
+
+      for (const name of topic.topics) {
+        tags.append(
+          careerElement(
+            'span',
+            name,
+            'herops-vector-tag'
+          )
+        );
+      }
+
+      const note = careerElement(
+        'small',
+        'CURRICULUM REFERENCE',
+        'herops-vector-note'
+      );
+
+      card.append(top, title, objective, tags, note);
+      grid.append(card);
+    }
+  }
+
+  search.addEventListener('input', updateResults);
+  typeSelect.addEventListener('change', updateResults);
+
+  content.append(intro, controls, count, grid);
+  panel.append(summary, content);
+
+  // Insert before the learning module list.
+  careerModules.before(panel);
+
+  panel.open = wasOpen;
+  updateResults();
+}
+
 function selectCareer(id, scroll = true) {
   const role = getCareer(id);
 
