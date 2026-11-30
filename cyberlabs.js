@@ -1271,8 +1271,14 @@ async function initializeCareerExplorer() {
       }
     }
 
-    careerStatus.textContent =
-      'SIGNED IN / SELECT OR UPDATE YOUR CAREER GOAL';
+    
+await loadCareerLessonProgress();
+
+careerStatus.textContent =
+  careerProgressFailed
+    ? 'SIGNED IN / LESSON PROGRESS UNAVAILABLE'
+    : 'SIGNED IN / VERIFIED PROGRESS LOADED';
+
 
   } catch (error) {
     careerStatus.textContent =
