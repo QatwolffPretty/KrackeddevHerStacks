@@ -680,6 +680,353 @@ const HEROPS_CAREERS = [
   }
 ];
 
+
+/* ==========================================
+   KD HEROPS / SHARED ATTACK VECTOR LIBRARY
+   HCR-07A
+
+   Central topic catalogue for all 12 careers.
+   This is curriculum metadata, NOT lab access
+   or verified learning progress.
+========================================== */
+
+const HEROPS_ATTACK_LIBRARY = {
+
+  reconnaissance: {
+    title: 'Reconnaissance & Enumeration',
+    type: 'ATTACK LIFECYCLE STAGE',
+    topics: [
+      'OSINT', 'Nmap', 'DNS enumeration',
+      'Service discovery', 'Attack surface mapping'
+    ],
+    objective: 'Identify and document authorised attack surfaces.'
+  },
+
+  web_api: {
+    title: 'Web Application & API Attacks',
+    type: 'ATTACK FAMILY',
+    topics: [
+      'SQL Injection', 'XSS', 'CSRF',
+      'SSRF', 'IDOR / BOLA', 'XXE',
+      'SSTI', 'Path traversal',
+      'Command injection', 'Insecure deserialization',
+      'Authentication bypass', 'API abuse'
+    ],
+    objective: 'Understand web vulnerabilities and secure remediation.'
+  },
+
+  network: {
+    title: 'Network Interception & Protocol Attacks',
+    type: 'ATTACK FAMILY',
+    topics: [
+      'MITM', 'ARP spoofing', 'DNS poisoning',
+      'Session interception', 'Protocol downgrade',
+      'Network segmentation failures'
+    ],
+    objective: 'Recognise network threats and validate protective controls.'
+  },
+
+  wireless: {
+    title: 'Wireless Security Attacks',
+    type: 'ATTACK SURFACE',
+    topics: [
+      'Evil twin', 'Rogue access point',
+      'Wi-Fi authentication weaknesses',
+      'Wireless impersonation'
+    ],
+    objective: 'Assess wireless risks and recommend secure configurations.'
+  },
+
+  identity: {
+    title: 'Identity & Authentication Attacks',
+    type: 'ATTACK FAMILY',
+    topics: [
+      'Credential stuffing', 'Password spraying',
+      'Account takeover', 'Session hijacking',
+      'Token abuse', 'MFA fatigue',
+      'Authentication misconfiguration'
+    ],
+    objective: 'Protect identities, sessions and authentication flows.'
+  },
+
+  enterprise: {
+    title: 'Enterprise Infrastructure Attacks',
+    type: 'ATTACK SURFACE',
+    topics: [
+      'Active Directory', 'Kerberos weaknesses',
+      'NTLM risks', 'Privilege escalation',
+      'Lateral movement', 'Excessive permissions'
+    ],
+    objective: 'Identify enterprise identity and access-control weaknesses.'
+  },
+
+  endpoint: {
+    title: 'Endpoint & Operating System Attacks',
+    type: 'ATTACK SURFACE',
+    topics: [
+      'Local privilege escalation',
+      'Insecure services', 'Persistence',
+      'Execution chains', 'Endpoint misconfiguration'
+    ],
+    objective: 'Understand endpoint compromise indicators and hardening.'
+  },
+
+  malware: {
+    title: 'Malware & Ransomware',
+    type: 'THREAT FAMILY',
+    topics: [
+      'Trojans', 'Ransomware', 'Spyware',
+      'Worms', 'Malicious macros',
+      'Command-and-control indicators'
+    ],
+    objective: 'Analyse safe training artifacts and detection opportunities.'
+  },
+
+  social: {
+    title: 'Social Engineering Attacks',
+    type: 'ATTACK FAMILY',
+    topics: [
+      'Phishing', 'Spear phishing', 'Smishing',
+      'Vishing', 'Business email compromise',
+      'QR phishing', 'Impersonation'
+    ],
+    objective: 'Recognise manipulation and improve reporting procedures.'
+  },
+
+  cloud: {
+    title: 'Cloud & Container Attacks',
+    type: 'ATTACK SURFACE',
+    topics: [
+      'Cloud IAM abuse', 'Public storage exposure',
+      'Insecure cloud APIs', 'Container misconfiguration',
+      'Exposed secrets', 'Cloud logging gaps'
+    ],
+    objective: 'Detect cloud misconfigurations and apply least privilege.'
+  },
+
+  supply_chain: {
+    title: 'Software Supply Chain Attacks',
+    type: 'ATTACK FAMILY',
+    topics: [
+      'Dependency compromise', 'Typosquatting',
+      'Malicious packages', 'CI/CD compromise',
+      'Build integrity', 'Secrets leakage'
+    ],
+    objective: 'Protect dependencies, build pipelines and software integrity.'
+  },
+
+  availability: {
+    title: 'Denial of Service & Availability Attacks',
+    type: 'ATTACK / IMPACT CATEGORY',
+    topics: [
+      'DoS', 'DDoS', 'Resource exhaustion',
+      'Application-layer flooding',
+      'Availability monitoring'
+    ],
+    objective: 'Understand availability threats and defensive resilience.'
+  },
+
+  integrity: {
+    title: 'Website Defacement & Data Integrity',
+    type: 'ATTACK OUTCOME',
+    topics: [
+      'Website defacement',
+      'Unauthorised content changes',
+      'File integrity violations',
+      'Recovery and restoration'
+    ],
+    objective: 'Detect unauthorised changes and protect system integrity.'
+  },
+
+  exfiltration: {
+    title: 'Data Exfiltration & Information Exposure',
+    type: 'ATTACK OUTCOME',
+    topics: [
+      'Sensitive data exposure',
+      'Unauthorised data transfer',
+      'Exfiltration indicators',
+      'Data loss prevention'
+    ],
+    objective: 'Recognise data exposure risks and containment priorities.'
+  },
+
+  iot_ot: {
+    title: 'IoT & Operational Technology Security',
+    type: 'ATTACK SURFACE',
+    topics: [
+      'Embedded device weaknesses',
+      'Insecure device interfaces',
+      'Industrial network segmentation',
+      'OT safety boundaries'
+    ],
+    objective: 'Understand connected-device risks through safe simulations.'
+  },
+
+  mobile: {
+    title: 'Mobile Application Security',
+    type: 'ATTACK SURFACE',
+    topics: [
+      'Insecure mobile storage',
+      'Mobile API weaknesses',
+      'Insecure transport',
+      'Excessive permissions',
+      'Mobile authentication'
+    ],
+    objective: 'Evaluate mobile security controls and application risks.'
+  },
+
+  cryptography: {
+    title: 'Cryptographic & Transport Weaknesses',
+    type: 'VULNERABILITY FAMILY',
+    topics: [
+      'Weak encryption configuration',
+      'TLS misconfiguration',
+      'Certificate validation',
+      'Poor key management',
+      'Insecure randomness'
+    ],
+    objective: 'Recognise weak cryptographic implementation and configuration.'
+  },
+
+  zero_day: {
+    title: 'Zero-Day & Vulnerability Research',
+    type: 'RESEARCH TOPIC',
+    topics: [
+      'CVE', 'CWE', 'Vulnerability discovery',
+      'Unknown vulnerabilities',
+      'Patch gaps', 'Responsible disclosure'
+    ],
+    objective: 'Understand vulnerability lifecycles and safe research practices.'
+  },
+
+  ai_security: {
+    title: 'AI & LLM Security',
+    type: 'EMERGING ATTACK SURFACE',
+    topics: [
+      'Prompt injection',
+      'Sensitive information disclosure',
+      'Insecure tool permissions',
+      'AI supply chain risks',
+      'Unsafe agent actions'
+    ],
+    objective: 'Assess AI application trust boundaries and protective controls.'
+  },
+
+  insider: {
+    title: 'Insider Threats & Misuse',
+    type: 'THREAT SOURCE',
+    topics: [
+      'Privilege misuse',
+      'Excessive internal access',
+      'Unauthorised data handling',
+      'Insider risk indicators'
+    ],
+    objective: 'Understand insider risk, monitoring and access governance.'
+  }
+};
+
+/* ==========================================
+   ATTACK TOPICS BY CAREER SPECIALISATION
+
+   These selections are learning priorities,
+   not claims that each module is released.
+========================================== */
+
+const HEROPS_ROLE_VECTOR_IDS = {
+
+  'ethical-hacker': [
+    'reconnaissance', 'web_api', 'network',
+    'wireless', 'identity', 'enterprise',
+    'endpoint', 'malware', 'social',
+    'cloud', 'supply_chain', 'availability',
+    'integrity', 'exfiltration', 'iot_ot',
+    'mobile', 'cryptography', 'zero_day',
+    'ai_security', 'insider'
+  ],
+
+  'soc-analyst': [
+    'network', 'identity', 'enterprise',
+    'endpoint', 'malware', 'social',
+    'cloud', 'availability', 'exfiltration',
+    'integrity', 'insider'
+  ],
+
+  'digital-forensics': [
+    'endpoint', 'malware', 'exfiltration',
+    'integrity', 'cloud', 'mobile', 'insider'
+  ],
+
+  'incident-responder': [
+    'network', 'identity', 'enterprise',
+    'endpoint', 'malware', 'social',
+    'cloud', 'availability', 'exfiltration'
+  ],
+
+  'threat-hunter': [
+    'reconnaissance', 'network', 'identity',
+    'enterprise', 'endpoint', 'malware',
+    'exfiltration', 'cloud', 'insider'
+  ],
+
+  'threat-intelligence': [
+    'reconnaissance', 'social', 'malware',
+    'supply_chain', 'zero_day',
+    'cloud', 'ai_security'
+  ],
+
+  'malware-analyst': [
+    'malware', 'endpoint', 'enterprise',
+    'exfiltration', 'zero_day'
+  ],
+
+  'appsec-engineer': [
+    'web_api', 'identity', 'mobile',
+    'cryptography', 'supply_chain',
+    'ai_security', 'zero_day'
+  ],
+
+  'cloud-security': [
+    'cloud', 'identity', 'network',
+    'supply_chain', 'cryptography',
+    'exfiltration'
+  ],
+
+  'security-engineer': [
+    'network', 'wireless', 'identity',
+    'enterprise', 'endpoint', 'malware',
+    'cloud', 'availability', 'insider'
+  ],
+
+  'devsecops': [
+    'web_api', 'supply_chain', 'cloud',
+    'identity', 'cryptography',
+    'ai_security', 'zero_day'
+  ],
+
+  'grc-analyst': [
+    'identity', 'social', 'cloud',
+    'supply_chain', 'availability',
+    'integrity', 'exfiltration',
+    'insider', 'ai_security'
+  ]
+};
+
+// Shared lookup for the Career Explorer UI.
+
+function getAttackTopicsForCareer(careerId) {
+  const ids = HEROPS_ROLE_VECTOR_IDS[careerId] || [];
+
+  return ids
+    .filter(id =>
+      Object.hasOwn(HEROPS_ATTACK_LIBRARY, id)
+    )
+    .map(id => ({
+      id,
+      ...HEROPS_ATTACK_LIBRARY[id]
+    }));
+}
+
+
 const $ = id => document.getElementById(id);
 const onboarding = $('lab-onboarding');
 const dashboard = $('lab-dashboard');
