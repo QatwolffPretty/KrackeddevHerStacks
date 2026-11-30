@@ -1,0 +1,488 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Nmap Lab 01 | KD HerOps</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+  <style>
+    .nmap-page {
+      max-width: 980px;
+      padding-top: 75px;
+      padding-bottom: 110px;
+    }
+
+    .nmap-kicker {
+      color: #ff91d2;
+      font: 700 11px/1.7 monospace;
+      letter-spacing: .1em;
+    }
+
+    .nmap-page h1 {
+      margin: 15px 0 20px;
+      font-size: clamp(35px, 8vw, 72px);
+      line-height: 1.04;
+    }
+
+    .nmap-page h1 span {
+      color: #ff4db8;
+    }
+
+    .nmap-intro {
+      max-width: 700px;
+      color: #cbb7c3;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .nmap-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 35px;
+    }
+
+    .nmap-meta span {
+      border: 1px solid #623a4f;
+      padding: 8px 12px;
+      color: #ff91d2;
+      font: 700 11px monospace;
+    }
+
+    .nmap-panel {
+      margin-top: 24px;
+      padding: 28px;
+      border: 1px solid #533247;
+      background: #110c10;
+    }
+
+    .nmap-panel h2 {
+      margin: 10px 0 16px;
+      font-size: clamp(21px, 4vw, 29px);
+      line-height: 1.25;
+    }
+
+    .nmap-panel p,
+    .nmap-panel li {
+      color: #cbb7c3;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .nmap-panel ul {
+      padding-left: 22px;
+    }
+
+    .nmap-command {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .nmap-command input {
+      flex: 1 1 280px;
+      min-width: 0;
+      min-height: 52px;
+      padding: 14px;
+      border: 1px solid #75516a;
+      border-radius: 0;
+      background: #080808;
+      color: #ffffff;
+      font: 13px monospace;
+    }
+
+    .nmap-button {
+      min-height: 48px;
+      padding: 13px 18px;
+      border: 1px solid #ff4db8;
+      border-radius: 0;
+      background: #ff4db8;
+      color: #080808;
+      font: 800 12px monospace;
+      cursor: pointer;
+    }
+
+    .nmap-button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .nmap-output {
+      min-height: 160px;
+      margin: 22px 0 0;
+      padding: 22px;
+      border: 1px solid #392637;
+      background: #060606;
+      color: #f4c5df;
+      font: 12px/1.9 monospace;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .nmap-question {
+      margin-top: 22px;
+      padding: 20px;
+      border: 1px solid #432c3c;
+    }
+
+    .nmap-question legend {
+      padding: 0 8px;
+      color: #ffffff;
+      font: 700 13px/1.7 monospace;
+    }
+
+    .nmap-question label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 12px 0;
+      color: #cbb7c3;
+      font: 12px/1.7 monospace;
+      cursor: pointer;
+    }
+
+    .nmap-question input {
+      accent-color: #ff4db8;
+      margin-top: 4px;
+    }
+
+    .nmap-feedback {
+      margin-top: 18px;
+      color: #ff91d2;
+      font: 700 12px/1.8 monospace;
+    }
+
+    .nmap-note {
+      margin-top: 30px;
+      padding-left: 16px;
+      border-left: 3px solid #ff4db8;
+    }
+
+    .nmap-back {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #ff91d2;
+      font: 700 12px monospace;
+    }
+
+    @media (max-width: 640px) {
+      .nmap-page {
+        padding-top: 45px;
+      }
+
+      .nmap-panel {
+        padding: 20px 16px;
+      }
+
+      .nmap-command .nmap-button {
+        width: 100%;
+      }
+
+      .nmap-question {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="./index.html">
+        <img src="./herstacks-logo.png" alt="KD HerStacks">
+      </a>
+      <div class="nav-links">
+        <a href="./cyberlabs.html">CyberLabs</a>
+        <a href="./account.html">Account</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap nmap-page">
+    <a href="./cyberlabs.html#herops-career" class="nmap-back">
+      <i class="bi bi-arrow-left" aria-hidden="true"></i>
+      BACK TO CAREER EXPLORER
+    </a>
+
+    <div class="nmap-kicker">
+      HEROPS / ETHICAL HACKER / MODULE 01
+    </div>
+
+    <h1>
+      NMAP &<span>ENUMERATION.</span>
+    </h1>
+
+    <p class="nmap-intro">
+      Learn how network services are identified,
+      how to interpret port states, and how to
+      document findings responsibly.
+    </p>
+
+    <div class="nmap-meta">
+      <span><i class="bi bi-bar-chart"></i> BEGINNER</span>
+      <span><i class="bi bi-clock"></i> 15–20 MIN</span>
+      <span><i class="bi bi-terminal"></i> SIMULATED LAB</span>
+    </div>
+
+    <section class="nmap-panel">
+      <div class="nmap-kicker">01 / LEARN</div>
+      <h2>Understanding Network Enumeration</h2>
+
+      <p>
+        Network enumeration helps authorised security
+        testers identify exposed services. An open port
+        indicates that a service is listening. A closed
+        port has no listening service. A filtered result
+        means network filtering prevents a definite
+        determination.
+      </p>
+
+      <ul>
+        <li><strong>22/tcp</strong> — commonly SSH</li>
+        <li><strong>80/tcp</strong> — commonly HTTP</li>
+        <li><strong>443/tcp</strong> — commonly HTTPS</li>
+        <li><strong>3306/tcp</strong> — commonly MySQL</li>
+      </ul>
+
+      <p>
+        The service name is an indication, not proof.
+        Version detection provides more information
+        about the service responding on a port.
+      </p>
+    </section>
+
+    <section class="nmap-panel">
+      <div class="nmap-kicker">02 / PRACTICE</div>
+      <h2>Virtual Nmap Terminal</h2>
+
+      <p>
+        This is a simulated scan against a fictional
+        training host. No real network traffic is sent.
+      </p>
+
+      <p>
+        Type this command:
+        <code>nmap -sV 192.0.2.10</code>
+      </p>
+
+      <form id="nmap-terminal" class="nmap-command">
+        <input
+          id="nmap-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Nmap training command"
+          placeholder="Enter training command..."
+        >
+
+        <button class="nmap-button" type="submit">
+          <i class="bi bi-play-fill" aria-hidden="true"></i>
+          RUN SIMULATION
+        </button>
+      </form>
+
+      <pre id="nmap-output" class="nmap-output" aria-live="polite">HEROPS VIRTUAL TERMINAL
+
+Enter the training command to begin.</pre>
+
+      <p id="nmap-terminal-feedback" class="nmap-feedback" role="status"></p>
+    </section>
+
+    <section class="nmap-panel">
+      <div class="nmap-kicker">03 / ASSESS</div>
+      <h2>Knowledge Check</h2>
+
+      <p>
+        Answer all three questions using the
+        simulated scan results.
+      </p>
+
+      <form id="nmap-assessment">
+        <fieldset id="nmap-questions" disabled>
+          <fieldset class="nmap-question">
+            <legend>01. Which ports are open?</legend>
+
+            <label>
+              <input type="radio" name="q1" value="a">
+              22 and 443
+            </label>
+
+            <label>
+              <input type="radio" name="q1" value="b">
+              80 and 3306
+            </label>
+
+            <label>
+              <input type="radio" name="q1" value="c">
+              All four ports
+            </label>
+          </fieldset>
+
+          <fieldset class="nmap-question">
+            <legend>02. What does filtered mean?</legend>
+
+            <label>
+              <input type="radio" name="q2" value="a">
+              The service is confirmed vulnerable
+            </label>
+
+            <label>
+              <input type="radio" name="q2" value="b">
+              Filtering prevents a definite port-state determination
+            </label>
+
+            <label>
+              <input type="radio" name="q2" value="c">
+              The service is definitely closed
+            </label>
+          </fieldset>
+
+          <fieldset class="nmap-question">
+            <legend>03. What does -sV request?</legend>
+
+            <label>
+              <input type="radio" name="q3" value="a">
+              Password recovery
+            </label>
+
+            <label>
+              <input type="radio" name="q3" value="b">
+              Service and version detection
+            </label>
+
+            <label>
+              <input type="radio" name="q3" value="c">
+              File deletion
+            </label>
+          </fieldset>
+
+          <button type="submit" class="nmap-button">
+            <i class="bi bi-check2-circle" aria-hidden="true"></i>
+            CHECK ANSWERS
+          </button>
+        </fieldset>
+      </form>
+
+      <p id="nmap-result" class="nmap-feedback" role="status"></p>
+    </section>
+
+    <section class="nmap-panel">
+      <div class="nmap-kicker">04 / APPLY</div>
+      <h2>Think Like a Security Tester</h2>
+
+      <p>
+        Imagine you are assessing a server with written
+        permission. You discover SSH and HTTPS exposed.
+        Your task is to document the observed services,
+        verify whether exposure is intended, and
+        recommend appropriate access controls.
+      </p>
+
+      <p class="nmap-note">
+        This is an educational practice checkpoint.
+        Completion is not yet saved to Supabase and
+        does not award XP or a certificate.
+        Only test systems you own or are explicitly
+        authorised to assess.
+      </p>
+
+      <p>
+        Reference:
+        <a href="https://nmap.org/book/man.html"
+           target="_blank"
+           rel="noopener noreferrer">
+          Official Nmap Reference Guide
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const terminalForm =
+      document.getElementById('nmap-terminal');
+
+    const commandInput =
+      document.getElementById('nmap-input');
+
+    const output =
+      document.getElementById('nmap-output');
+
+    const terminalFeedback =
+      document.getElementById('nmap-terminal-feedback');
+
+    const questions =
+      document.getElementById('nmap-questions');
+
+    terminalForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const command = commandInput.value
+        .trim()
+        .replace(/\s+/g, ' ');
+
+      if (command !== 'nmap -sV 192.0.2.10') {
+        terminalFeedback.textContent =
+          'COMMAND NOT RECOGNISED. Use the training command shown above.';
+        return;
+      }
+
+      output.textContent =
+`HEROPS TRAINING ENVIRONMENT
+SIMULATED OUTPUT / NO REAL SCAN
+
+Nmap scan report for 192.0.2.10
+
+PORT       STATE       SERVICE   VERSION
+22/tcp     open        ssh       OpenSSH (training)
+80/tcp     closed      http      -
+443/tcp    open        https     nginx (training)
+3306/tcp   filtered    mysql     unknown
+
+Scan complete (simulated).`;
+
+      terminalFeedback.textContent =
+        'SIMULATION COMPLETE. Knowledge check unlocked.';
+
+      questions.disabled = false;
+    });
+
+    document.getElementById('nmap-assessment')
+      .addEventListener('submit', event => {
+        event.preventDefault();
+
+        const correct = ['a', 'b', 'b'];
+        let score = 0;
+
+        for (let i = 1; i <= 3; i++) {
+          const picked = document.querySelector(
+            `input[name="q${i}"]:checked`
+          );
+
+          if (!picked) {
+            document.getElementById('nmap-result')
+              .textContent =
+              'ANSWER ALL THREE QUESTIONS FIRST.';
+            return;
+          }
+
+          if (picked.value === correct[i - 1]) {
+            score++;
+          }
+        }
+
+        const result =
+          document.getElementById('nmap-result');
+
+        result.textContent =
+          score === 3
+            ? '3/3 CORRECT — PRACTICE CHECKPOINT COMPLETE. This result is not yet saved.'
+            : `${score}/3 CORRECT — Review the scan output and try again.`;
+      });
+  </script>
+</body>
+</html>
