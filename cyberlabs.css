@@ -527,3 +527,213 @@ progress::-moz-progress-bar {
     max-width: 100%;
   }
 }
+
+/* ==========================================
+   HCR-07B / ATTACK VECTOR EXPLORER
+========================================== */
+
+.herops-vector-explorer {
+  margin: 30px 0;
+  border: 1px solid #624057;
+  border-radius: 0;
+  background: #0e0a0d;
+}
+
+.herops-vector-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 22px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.herops-vector-summary::-webkit-details-marker {
+  display: none;
+}
+
+.herops-vector-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font: 800 13px/1.5 monospace;
+}
+
+.herops-vector-heading .bi {
+  color: #ff4db8;
+  font-size: 22px;
+}
+
+.herops-vector-total {
+  margin-left: auto;
+  color: #ff91d2;
+  font: 700 10px/1.5 monospace;
+}
+
+.herops-vector-chevron {
+  color: #ff91d2;
+  transition: transform .2s ease;
+}
+
+.herops-vector-explorer[open]
+.herops-vector-chevron {
+  transform: rotate(180deg);
+}
+
+.herops-vector-content {
+  padding: 24px;
+  border-top: 1px solid #493041;
+}
+
+.herops-vector-intro {
+  max-width: 760px;
+  margin-bottom: 24px;
+  color: #bda7b2;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.herops-vector-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.herops-vector-control {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+}
+
+.herops-vector-control label {
+  color: #ff91d2;
+  font: 700 10px/1.5 monospace;
+  letter-spacing: .06em;
+}
+
+.herops-vector-control input,
+.herops-vector-control select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid #624057;
+  border-radius: 0;
+  background: #100c10;
+  color: #f7f3f6;
+  font: 12px/1.6 monospace;
+}
+
+.herops-vector-control input:focus,
+.herops-vector-control select:focus {
+  outline: 2px solid #ff4db8;
+  outline-offset: 2px;
+}
+
+.herops-vector-control input::placeholder {
+  color: #95818d;
+}
+
+.herops-vector-result-count {
+  margin-bottom: 16px;
+  color: #ff91d2;
+  font: 700 10px/1.6 monospace;
+}
+
+.herops-vector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.herops-vector-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #432b3c;
+  background: #151016;
+}
+
+.herops-vector-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.herops-vector-card-top .bi {
+  flex-shrink: 0;
+  color: #ff4db8;
+  font-size: 21px;
+}
+
+.herops-vector-category {
+  color: #ff91d2;
+  font: 700 10px/1.5 monospace;
+}
+
+.herops-vector-card h4 {
+  margin: 16px 0 12px;
+  color: #ffffff;
+  font: 800 17px/1.4 monospace;
+}
+
+.herops-vector-card p {
+  color: #bda7b2;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.herops-vector-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.herops-vector-tag {
+  padding: 6px 9px;
+  border: 1px solid #624057;
+  color: #d8c6d1;
+  font: 10px/1.5 monospace;
+}
+
+.herops-vector-note {
+  display: block;
+  margin-top: 22px;
+  color: #967d8e;
+  font: 700 10px/1.5 monospace;
+}
+
+@media (max-width: 760px) {
+  .herops-vector-summary {
+    padding: 18px;
+  }
+
+  .herops-vector-total {
+    margin-left: 0;
+  }
+
+  .herops-vector-content {
+    padding: 18px;
+  }
+
+  .herops-vector-controls,
+  .herops-vector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .herops-vector-card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .herops-vector-chevron {
+    transition: none;
+  }
+}
