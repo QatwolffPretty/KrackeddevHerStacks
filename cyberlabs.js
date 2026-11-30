@@ -116,42 +116,195 @@ const careerPlanned = (title, skills) => ({
 });
 
 const HEROPS_CAREERS = [
-  {
-    id: 'ethical-hacker',
-    title: 'Ethical Hacker / Penetration Tester',
-    category: 'OFFENSIVE SECURITY',
-    level: 'BEGINNER TO ADVANCED',
-    summary: 'Assess authorised systems, identify security weaknesses and recommend remediation.',
-    progression: [
-      'Junior Penetration Tester',
-      'Penetration Tester',
-      'Senior / Lead Penetration Tester'
-    ],
-    tools: ['Linux', 'Nmap', 'Wireshark', 'Burp Suite', 'sqlmap'],
-    modules: [
-      'basics',
-      'network',
-      'linux',
-      'web',
-      'webThreats',
-      careerPlanned(
-        'Nmap & Network Enumeration',
-        'Discover hosts, ports and services in an authorised training network.'
-      ),
-      careerPlanned(
-        'Burp Suite & Web Testing',
-        'Inspect requests, sessions, authentication and access controls.'
-      ),
-      careerPlanned(
-        'SQL Injection Testing with sqlmap',
-        'Validate simulated SQL injection safely in an isolated lab.'
-      ),
-      careerPlanned(
-        'Penetration Testing Report',
-        'Document evidence, severity, business impact and remediation.'
-      )
-    ]
-  },
+  
+{
+  id: 'ethical-hacker',
+  title: 'Ethical Hacker / Penetration Tester',
+  category: 'OFFENSIVE SECURITY',
+  level: 'BEGINNER TO ADVANCED',
+
+  summary:
+    'Develop broad offensive security knowledge across web, ' +
+    'network, identity, endpoint, cloud and emerging threats. ' +
+    'Learn to assess authorised systems and recommend defences.',
+
+  progression: [
+    'Junior Ethical Hacker',
+    'Penetration Tester',
+    'Senior / Lead Penetration Tester'
+  ],
+
+  tools: [
+    'Linux',
+    'Nmap',
+    'Wireshark',
+    'Burp Suite',
+    'OWASP ZAP',
+    'sqlmap',
+    'Metasploit (isolated lab)',
+    'Ghidra'
+  ],
+
+  modules: [
+    // PHASE 01 / EXISTING FOUNDATION
+    'basics',
+    'network',
+    'linux',
+    'osint',
+    'social',
+    'web',
+    'webThreats',
+    'blue',
+
+    // PHASE 02 / ATTACK SURFACE
+    careerPlanned(
+      'Attack Surface & MITRE ATT&CK',
+      'Threat modelling, attack chains, initial access, ' +
+      'privilege escalation, lateral movement and impact.'
+    ),
+
+    careerPlanned(
+      'Nmap & Network Enumeration',
+      'Host discovery, ports, services, network mapping ' +
+      'and interpreting authorised scan results.'
+    ),
+
+    // PHASE 03 / NETWORK & WIRELESS
+    careerPlanned(
+      'Network Attacks — MITM, ARP & DNS',
+      'Man-in-the-middle concepts, traffic interception, ' +
+      'ARP spoofing, DNS poisoning and defensive controls.'
+    ),
+
+    careerPlanned(
+      'Wireless Security Attacks',
+      'Wi-Fi authentication, rogue access points, ' +
+      'evil twin attacks and wireless protection.'
+    ),
+
+    // PHASE 04 / WEB & API
+    careerPlanned(
+      'Web & API Attack Vectors',
+      'SQLi, XSS, CSRF, SSRF, IDOR/BOLA, path traversal, ' +
+      'XXE, SSTI, insecure file uploads and API abuse.'
+    ),
+
+    careerPlanned(
+      'Advanced Web Exploitation Concepts',
+      'Insecure deserialization, command injection, ' +
+      'remote code execution, authentication bypass, ' +
+      'business logic flaws and secure remediation.'
+    ),
+
+    // PHASE 05 / IDENTITY & INFRASTRUCTURE
+    careerPlanned(
+      'Authentication & Account Takeover',
+      'Password spraying, credential stuffing, ' +
+      'session theft, token abuse and MFA attacks.'
+    ),
+
+    careerPlanned(
+      'Enterprise Network & Active Directory',
+      'Directory security, Kerberos and NTLM concepts, ' +
+      'misconfigurations, privilege escalation ' +
+      'and lateral movement.'
+    ),
+
+    // PHASE 06 / ENDPOINT & MALWARE
+    careerPlanned(
+      'Endpoint Exploitation & Persistence',
+      'Local privilege escalation, exposed services, ' +
+      'execution chains, persistence indicators ' +
+      'and endpoint hardening.'
+    ),
+
+    careerPlanned(
+      'Malware & Ransomware Attack Chains',
+      'Malware delivery, ransomware lifecycle, ' +
+      'file indicators, detection and containment.'
+    ),
+
+    // PHASE 07 / SOCIAL ENGINEERING
+    careerPlanned(
+      'Social Engineering Attack Vectors',
+      'Phishing, spear phishing, smishing, vishing, ' +
+      'business email compromise, QR phishing ' +
+      'and defensive awareness.'
+    ),
+
+    // PHASE 08 / CLOUD & SOFTWARE SUPPLY CHAIN
+    careerPlanned(
+      'Cloud & Container Security Attacks',
+      'Exposed cloud storage, IAM misconfigurations, ' +
+      'container risks, metadata exposure ' +
+      'and least-privilege controls.'
+    ),
+
+    careerPlanned(
+      'Software Supply Chain Attacks',
+      'Dependency compromise, typosquatting, ' +
+      'secrets exposure, CI/CD risks ' +
+      'and software integrity verification.'
+    ),
+
+    // PHASE 09 / AVAILABILITY & INTEGRITY
+    careerPlanned(
+      'DoS & DDoS Attack Concepts',
+      'Resource exhaustion, volumetric attacks, ' +
+      'application-layer availability risks ' +
+      'and defensive capacity planning.'
+    ),
+
+    careerPlanned(
+      'Website Defacement & Integrity Attacks',
+      'Unauthorised content modification, ' +
+      'file integrity monitoring, access-control ' +
+      'failures and restoration procedures.'
+    ),
+
+    careerPlanned(
+      'Data Exfiltration & Impact',
+      'Data exposure paths, unauthorised collection, ' +
+      'exfiltration indicators and prevention.'
+    ),
+
+    // PHASE 10 / SPECIALISED ENVIRONMENTS
+    careerPlanned(
+      'IoT, OT & Physical Attack Surfaces',
+      'Embedded device risks, industrial security ' +
+      'boundaries, insecure interfaces ' +
+      'and safe threat modelling.'
+    ),
+
+    // PHASE 11 / ADVANCED RESEARCH
+    careerPlanned(
+      'Zero-Day & Vulnerability Research',
+      'CVE and CWE concepts, known versus unknown flaws, ' +
+      'vulnerability lifecycles, isolated research, ' +
+      'responsible disclosure and mitigation.'
+    ),
+
+    careerPlanned(
+      'Detection & Defence Evasion Concepts',
+      'How suspicious activity appears in security logs, ' +
+      'common evasion patterns, detection engineering ' +
+      'and defensive validation.'
+    ),
+
+    // PHASE 12 / PROFESSIONAL ASSESSMENT
+    careerPlanned(
+      'Penetration Testing Capstone',
+      'Complete an authorised simulated security ' +
+      'assessment across multiple attack surfaces.'
+    ),
+
+    careerPlanned(
+      'Professional Security Reporting',
+      'Document scope, evidence, severity, impact, ' +
+      'remediation and retesting recommendations.'
+    )
+  ]
+},
 
   {
     id: 'soc-analyst',
