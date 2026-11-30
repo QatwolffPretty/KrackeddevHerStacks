@@ -1909,8 +1909,12 @@ state.prepend(progressIcon, ' ');
     row.append(number, details, state);
     careerModules.append(row);
   });
+  
   renderCareerProgressSummary(role);
+  renderAttackVectorExplorer(role);
+
   careerRoadmap.hidden = false;
+
 
   careerSave.disabled =
     !careerUser ||
